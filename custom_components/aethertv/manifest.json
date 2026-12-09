@@ -1,0 +1,16 @@
+{
+  "domain": "aethertv",
+  "name": "AetherTV",
+  "version": "1.0.0",
+  "documentation": "https://github.com/PureTV/aethertv-homeassistant",
+  "issue_tracker": "https://github.com/PureTV/aethertv-homeassistant/issues",
+  "codeowners": ["@PureTV"],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "zeroconf": [
+    {
+      "type": "_aethertv._tcp.local."
+    }
+  ],
+  "requirements": []
+}
