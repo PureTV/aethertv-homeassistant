@@ -1,0 +1,145 @@
+status:
+  name: État actuel d'AetherTV
+  description: >
+    Retourne l'état instantané en RAM (< 50 ms) : state, catalog_ready, type, title, year,
+    season, episode, position_sec, duration_sec, tmdb_id. Utile pour savoir combien de temps
+    il reste au film ou ce qui tourne en ce moment.
+  fields:
+    device:
+      name: Appareil
+      required: false
+      selector:
+        text:
+
+search:
+  name: Rechercher dans le catalogue AetherTV
+  description: >
+    Recherche rapide (< 30 ms) dans le catalogue réel AetherTV (chaînes Live, films, séries).
+    Utilise ce service pour vérifier les titres disponibles ou explorer par catégorie/non-vus,
+    puis appelle aethertv.play avec l'id exact choisi.
+  fields:
+    query:
+      name: Recherche
+      required: false
+      selector:
+        text:
+    type:
+      name: Type de contenu
+      required: false
+      selector:
+        select:
+          options: ["live", "movie", "series"]
+    category:
+      name: Catégorie / Genre
+      required: false
+      selector:
+        text:
+    unwatched:
+      name: Uniquement non vus
+      required: false
+      selector:
+        boolean:
+    device:
+      name: Appareil
+      required: false
+      selector:
+        text:
+    limit:
+      name: Limite
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 20
+
+play:
+  name: Lancer un contenu sur AetherTV
+  description: >
+    Lance une chaîne Live, un film ou une série sur AetherTV (Android TV Shield / Fire Stick).
+    Gère automatiquement max_connections=1 (coupe uniquement AetherTV sur l'autre box s'il est
+    en lecture) et le réveil Android TV non-bloquant (retourne status='waking_up' en < 500 ms).
+    RÈGLE VOCALE STRICTE : si status='ambiguous' avec 'candidates', ne rien lancer au hasard :
+    pour 2-3 titres citer les titres/années ; pour une saga (4+ titres) demander naturellement
+    ('J'ai la saga Harry Potter (8 films), lequel veux-tu ?'), puis rappeler avec item_id.
+  fields:
+    device:
+      name: Appareil
+      required: false
+      selector:
+        text:
+    type:
+      name: Type de contenu
+      required: false
+      selector:
+        select:
+          options: ["live", "movie", "series"]
+    query:
+      name: Titre / Chaîne
+      required: false
+      selector:
+        text:
+    item_id:
+      name: ID exact
+      required: false
+      selector:
+        text:
+    season:
+      name: Saison
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 99
+    episode:
+      name: Épisode
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 999
+    source:
+      name: Source (toast TV)
+      required: false
+      default: "Nova"
+      selector:
+        text:
+
+control:
+  name: Contrôler la lecture AetherTV
+  description: Met en pause, reprend, arrête, avance/recule (seek_relative) ou passe à l'épisode suivant (next_episode).
+  fields:
+    action:
+      name: Action
+      required: true
+      selector:
+        select:
+          options: ["pause", "resume", "stop", "seek_relative", "next_episode"]
+    delta_sec:
+      name: Décalage en secondes (pour seek_relative, ex. 120 ou -30)
+      required: false
+      selector:
+        number:
+          min: -3600
+          max: 3600
+    device:
+      name: Appareil
+      required: false
+      selector:
+        text:
+    source:
+      name: Source (toast TV)
+      required: false
+      default: "Nova"
+      selector:
+        text:
+
+resume:
+  name: Lister les contenus en cours (Reprendre)
+  description: Retourne les 5 derniers films/séries en cours de lecture sur AetherTV.
+  fields:
+    device:
+      name: Appareil
+      required: false
+      selector:
+        text:
